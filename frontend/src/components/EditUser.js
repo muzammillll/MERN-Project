@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 
-const API_BASE_URL = "http://localhost:5001/users";
+const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/api/users";
 
 const EditUser = () => {
   const { id } = useParams();
@@ -65,19 +65,19 @@ const EditUser = () => {
 
   if (status.loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-pulse text-gray-500 font-medium">Loading User Data...</div>
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="font-medium text-gray-500 animate-pulse">Loading User Data...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-md p-8 rounded-xl shadow-lg">
-        <h2 className="text-2xl font-bold text-gray-800 text-center mb-6">✏️ Edit User</h2>
+    <div className="flex items-center justify-center min-h-screen p-4 bg-gray-100">
+      <div className="w-full max-w-md p-8 bg-white shadow-lg rounded-xl">
+        <h2 className="mb-6 text-2xl font-bold text-center text-gray-800">✏️ Edit User</h2>
 
         {status.error && (
-          <div className="mb-4 p-3 bg-red-100 text-red-700 text-sm rounded-lg">
+          <div className="p-3 mb-4 text-sm text-red-700 bg-red-100 rounded-lg">
             {status.error}
           </div>
         )}
@@ -85,7 +85,7 @@ const EditUser = () => {
         <form onSubmit={handleUpdate} className="space-y-5">
           {/* Name Input */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Full Name</label>
+            <label className="block mb-1 text-sm font-semibold text-gray-700">Full Name</label>
             <input
               name="name"
               type="text"
@@ -99,7 +99,7 @@ const EditUser = () => {
 
           {/* Email Input */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Email Address</label>
+            <label className="block mb-1 text-sm font-semibold text-gray-700">Email Address</label>
             <input
               name="email"
               type="email"
@@ -113,7 +113,7 @@ const EditUser = () => {
 
           {/* Gender Select */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-1">Gender</label>
+            <label className="block mb-1 text-sm font-semibold text-gray-700">Gender</label>
             <select
               name="gender"
               className="w-full border border-gray-300 rounded-lg p-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition bg-white"

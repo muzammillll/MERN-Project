@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = "http://localhost:5001/users";
+const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/api/users";
 
 const AddUser = () => {
   const navigate = useNavigate();
@@ -50,14 +50,14 @@ const AddUser = () => {
     <div className="flex items-center justify-center p-4">
       <div className="w-full max-w-md">
         {/* Card Header */}
-        <div className="text-center mb-8">
+        <div className="mb-8 text-center">
           <h2 className="text-2xl font-bold text-gray-800">Add New User</h2>
-          <p className="text-gray-500 mt-1">Enter the details to create a new profile</p>
+          <p className="mt-1 text-gray-500">Enter the details to create a new profile</p>
         </div>
 
         {/* Error Message */}
         {status.error && (
-          <div className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded shadow-sm">
+          <div className="p-4 mb-6 text-sm text-red-700 border-l-4 border-red-500 rounded shadow-sm bg-red-50">
             {status.error}
           </div>
         )}
@@ -71,7 +71,7 @@ const AddUser = () => {
             <input
               name="name"
               type="text"
-              className="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white"
+              className="w-full p-3 transition-all bg-white border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               placeholder="e.g. Alex Johnson"
               value={formData.name}
               onChange={handleChange}
@@ -87,7 +87,7 @@ const AddUser = () => {
             <input
               name="email"
               type="email"
-              className="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white"
+              className="w-full p-3 transition-all bg-white border border-gray-300 outline-none rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               placeholder="alex@company.com"
               value={formData.email}
               onChange={handleChange}
@@ -102,7 +102,7 @@ const AddUser = () => {
             </label>
             <select
               name="gender"
-              className="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all bg-white cursor-pointer"
+              className="w-full p-3 transition-all bg-white border border-gray-300 outline-none cursor-pointer rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
               value={formData.gender}
               onChange={handleChange}
             >
@@ -123,7 +123,7 @@ const AddUser = () => {
             >
               {status.saving ? (
                 <>
-                  <svg className="animate-spin h-5 w-5 mr-3 text-white" viewBox="0 0 24 24">
+                  <svg className="w-5 h-5 mr-3 text-white animate-spin" viewBox="0 0 24 24">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                   </svg>
@@ -137,7 +137,7 @@ const AddUser = () => {
             <button
               type="button"
               onClick={() => navigate("/")}
-              className="w-full py-3 px-4 bg-gray-100 text-gray-600 rounded-xl font-semibold hover:bg-gray-200 transition-all"
+              className="w-full px-4 py-3 font-semibold text-gray-600 transition-all bg-gray-100 rounded-xl hover:bg-gray-200"
             >
               Cancel
             </button>
