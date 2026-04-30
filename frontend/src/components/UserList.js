@@ -3,7 +3,7 @@ import axios from "axios";
 import { Link } from "react-router-dom";
 import { UserPlus, Edit2, Trash2, Mail, User, Loader2 } from "lucide-react";
 
-const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/api/users";
+const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/users";
 
 const UserList = () => {
   const [users, setUsers] = useState([]);

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
-const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/api/users";
+const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/users";
 
 const AddUser = () => {
   const navigate = useNavigate();

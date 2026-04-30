@@ -2,7 +2,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import axios from "axios";
 import { Users, TrendingUp, PieChart } from "lucide-react";
 
-const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/api/users";
+const API_BASE_URL = "https://mern-backend-bsv6.onrender.com/users";
 
 const Analytics = () => {
   const [users, setUsers] = useState([]);
